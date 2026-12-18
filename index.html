@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Q1 Fitness Plan</title>
+<meta name="description" content="2027 Q1 training and fat loss plan: daily TDEE calculator, calorie and macro targets, cut phases, lifting sessions and adjustment rules.">
+<meta name="theme-color" content="#1548b5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%8B%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131a);--ink:light-dark(#12151c,#f1f3f7);--dim:light-dark(#545b69,#a9b1c0);--line:light-dark(#d9dde5,#2c3240);--blue:light-dark(#1548b5,#123c96);--link:light-dark(#1548b5,#8fb2ff);--yel:#ffcb2e;--red:#e8382f;--soft:light-dark(#eef2fb,#191e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:clamp(30px,4vw,40px);margin-bottom:10px}h3{font-size:25px}
+p{margin:0 0 14px;max-width:66ch}.dim{color:var(--dim)}.num{font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px}
+.hero h1{grid-column:1/-1}
+.big{display:flex;flex-wrap:wrap;gap:10px 40px}.big .num{font-size:clamp(60px,9vw,96px)}.big .eat{color:var(--yel)}
+.big span{display:block;font-weight:500}
+#mac{margin:8px 0 0}
+#bar{display:flex;align-items:center;height:132px;margin:22px 0 14px;background:linear-gradient(#c9d3e8,#c9d3e8) center/100% 12px no-repeat;padding:0 14px 0 8px;gap:3px}
+#bar i{display:block;border-radius:5px;transition:width .2s}
+#parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin:0;padding:0;list-style:none}
+#parts li{display:flex;gap:9px;align-items:center}#parts b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#parts i{width:12px;height:20px;border-radius:3px;flex:none}
+.ctl{display:grid;gap:18px;align-content:start}
+.ctl label,.lab{font-weight:600;display:block}
+.hero input[type=number]{background:#0c2f7a;border:1px solid #7f9fe0;border-radius:6px;height:44px;padding:0 10px;width:100%;font-size:17px;color:#fff}
+.st{display:flex;justify-content:space-between;align-items:center;gap:16px}.st input{max-width:120px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel)}
+.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.act div{display:flex;gap:6px}
+.chip{border:1px solid #7f9fe0;background:none;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer;flex:1;text-align:left;font-weight:500}
+.chip[aria-pressed=true]{background:var(--yel);color:#12151c;border-color:var(--yel);font-weight:600}
+.act input{max-width:68px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.seg .chip{flex:1 1 auto;text-align:center}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.four label{font-size:15px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.hero small{font-size:15px;line-height:1.4}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}#bar{height:104px}}
+@media(max-width:480px){#parts{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.act{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band"><div class="in">
+<h1>2027 fitness plan</h1>
+<div aria-live="polite">
+  <div class="big"><div><span>Burned today (TDEE)</span><div class="num" id="tdee"></div></div><div><span>Eat today</span><div class="num eat" id="eat"></div></div></div>
+  <p id="mac"></p>
+  <div id="bar" aria-hidden="true"></div>
+  <ul id="parts"></ul>
+</div>
+<div class="ctl">
+  <div><div class="st"><label for="steps">Steps today</label><input type="number" id="steps" min="0" max="40000" step="100" inputmode="numeric"></div>
+  <input type="range" id="stepr" min="0" max="25000" step="250" aria-label="Steps today"><small id="per"></small></div>
+  <div><span class="lab">What you did, in minutes</span><div class="act" id="act" style="margin-top:6px"></div></div>
+  <div><span class="lab">Phase</span><div class="seg" id="phase"></div></div>
+  <div class="four">
+    <label for="wt">Weight, lb<input type="number" id="wt" step="0.1" inputmode="decimal"></label>
+    <label for="bf">Body fat %, scale<input type="number" id="bf" step="0.1" inputmode="decimal"></label>
+    <label for="run">Warm-up run, min<input type="number" id="run" step="1" inputmode="numeric"></label>
+    <label for="mph">Run speed, mph<input type="number" id="mph" step="0.1" inputmode="decimal"></label>
+  </div>
+  <small>Starts from your late September reading, 166 lb at 18.2%. Put in a fresh 7-day average before January 4. Enter the full step count from your watch, workouts included.</small>
+</div>
+</div></section>
+
+<style>
+.com{background:var(--yel);color:#12151c}
+.com .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.com .num{font-size:46px}.com p{margin:0;font-weight:500;line-height:1.35}
+@media(max-width:720px){.com .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="com band" style="padding-block:30px"><div class="in">
+<div><div class="num">3 to 4</div><p>lifting sessions a week</p></div>
+<div><div class="num">10,000</div><p>steps a day, minimum</p></div>
+<div><div class="num">165 g</div><p>protein, every day</p></div>
+<div><div class="num">1 or more</div><p>yoga or climbing sessions, number set on February 1</p></div>
+</div></section>
+
+<style>
+#look{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:18px}
+#look th,#look td{padding:12px 6px;text-align:right;border-bottom:1px solid var(--line)}
+#look th:first-child{text-align:left;padding-left:0;font-weight:600}#look thead th{font-weight:500;color:var(--dim)}
+#look .ten{background:var(--soft);font-weight:600}
+@media(max-width:600px){#look{font-size:14px}#look th,#look td{padding:11px 3px}}
+</style>
+<section class="band"><div class="in">
+<h2>TDEE at a glance</h2>
+<p class="dim" id="lookp"></p>
+<table id="look"></table>
+</div></section>
+
+<style>
+.ph{display:grid;margin-top:22px;gap:4px}
+.ph div{padding:20px;color:#fff;background:var(--blue);border-radius:6px}.ph .h{background:var(--soft);color:var(--ink)}.ph .r{background:#b9251d}
+.ph p{margin:6px 0 0;line-height:1.4}.ph .num{font-size:30px}
+@media(max-width:820px){.ph{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Straight to 12%</h2>
+<p class="dim">Starts Monday, January 4, at 500 under TDEE every day. 15% is a checkpoint, not a stop. Dates and weights follow your numbers above and assume lean mass holds.</p>
+<div class="ph" id="ph"></div>
+<p class="dim" style="margin-top:14px">Percentages are scale readings. Your DEXA-equivalent runs about 2 points higher, so 12% on the scale is roughly 14% on DEXA.</p>
+</div></section>
+
+<style>
+.lift{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--dim);background:none;cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:30px 28px;margin-top:22px}
+#days ul{list-style:none;margin:8px 0 0;padding:0}#days li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);line-height:1.3}
+#days li span:last-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}#days h3+p{margin:2px 0 0}
+</style>
+<section class="lift band"><div class="in">
+<h2>Lifting</h2>
+<p><b>Every session starts the same:</b> walk 1 minute at 3.0 mph, run at least 7 minutes at 6.0 mph or faster, then band external rotations, 2 × 12–15.</p>
+<p>Two hard sets per movement, 1–2 reps in reserve. Add load only when both sets hit the top of the range with clean form.</p>
+<div class="tabs" id="tabs"></div>
+<p id="why"></p>
+<div id="days"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.two ul{margin:10px 0 0;padding-left:20px}.two li{margin-bottom:10px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--link)}details li{margin-bottom:8px;max-width:75ch}
+</style>
+<section class="band"><div class="in">
+<div class="two">
+<div><h2>Fitting the week together</h2><ul>
+<li>Sessions run in order, not by weekday. Miss one and it slides to the next free day.</li>
+<li>Climb after a lift day rather than before one. It uses the same grip and pulling muscles.</li>
+<li>If you climb twice in a week, drop the preacher curls.</li>
+<li>Keep hot yoga away from the day after Romanian deadlifts. That stack has flared your lower back.</li>
+<li>The daily back routine stays as written in your lumbar protocol.</li>
+</ul></div>
+<div><h2>When to change something</h2><ul>
+<li><b>Every Sunday:</b> log the 7-day average weight and average steps.</li>
+<li><b>Lifts dropping two sessions in a row:</b> switch to the eased cut, 300 under on lift days.</li>
+<li><b>Losing more than 1.2 lb a week for 2 weeks:</b> add 150 kcal a day. Ignore week one, which is mostly water.</li>
+<li><b>Weight and waist flat for 3 weeks:</b> check steps and food logging first, then cut 150 kcal from non-lift days.</li>
+<li><b>Monday, February 1:</b> choose the split, set the yoga and climbing count, and check whether 10,000 steps is really happening.</li>
+</ul></div>
+</div>
+<details><summary>How the TDEE is calculated, and what changed from Q3</summary><ul>
+<li><b>Formula:</b> (resting burn + 125 + steps + sessions) ÷ 0.9. The 0.9 covers digestion, about 10% of intake. Resting burn is 370 + 21.6 × lean kg, with body fat taken as the scale reading plus 2 points.</li>
+<li><b>Steps dropped from 0.04 to about 0.03 kcal each.</b> The old figure counted some resting burn twice.</li>
+<li><b>Warm-up run</b> adds only its cost above ordinary steps, since your watch already counts those steps.</li>
+<li><b>Hot yoga dropped from 350 to about 225 kcal an hour.</b> A Colorado State study measured about 460 kcal for men over 90 minutes, resting burn included.</li>
+<li><b>Climbing is the least certain number.</b> It assumes about a third of the session is spent on the wall.</li>
+<li><b>Deficits</b> are measured against TDEE. Eating less also trims digestion, so the weekly loss shown uses 90% of them.</li>
+</ul></details>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US'),r10=n=>Math.round(n/10)*10;
+const KEY='plan2027';
+const A=[['lift','Lift',50],['yoga','Hot yoga',60],['climb','Climb',90],['walk','Incline walk',25]];
+const P=[['cut','Cut, 500 a day',500,500],['ease','Eased cut',300,500],['hold','Maintenance',0,0]];
+const S={steps:10000,on:{lift:true},min:{lift:50,yoga:60,climb:90,walk:25},phase:'cut',wt:166,bf:18.2,run:7,mph:6,split:'full'};
+const D={full:{n:'Full body, 3 days',why:'Recommended start. Chest opens every session, so you keep the 12 weekly chest sets from Q3 in three days, and a missed day during the move costs each muscle far less. D is the optional fourth day.',d:[
+['A','Hip thrust day',[['Machine chest press','2 × 6–8'],['Wide-grip pulldown','2 × 6–8'],['Hip thrust','3 × 10'],['DB incline press','2 × 6–8'],['Chest-supported row','2 × 6–8'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Ab wheel rollout','2 × 8–12']]],
+['B','Hinge day',[['DB flat press','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['Romanian deadlift','2 × 12'],['Machine incline press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Lying face pull','2 × 15–20'],['Preacher curl','2 × 8–12'],['Cable external rotation','2 × 15–20']]],
+['C','Single-leg day',[['Machine chest press','2 × 6–8'],['Chest-supported row','2 × 6–8'],['RFE split squat, each side','2 × 12'],['Goblet squat','2 × 10'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Calf raise','2 × 15'],['Loaded carry','2 × 60 s']]],
+['D','Optional, upper only',[['Machine incline press','2 × 6–8'],['Flat machine fly','2 × 10–15'],['DB shoulder press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Preacher curl','2 × 8–12']]]]},
+q3:{n:'Q3 chest split, 4 days',why:'The split you know. It only works at four days: in a three-lift week skip Chest B, never Legs, and chest falls to 6 sets.',d:[
+['Chest A','Plus side delts and triceps',[['Machine chest press','2 × 6–8'],['DB incline press','2 × 6–8'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Dead hang','2 × 45–60 s']]],
+['Back','Plus biceps, rear delts, core',[['Wide-grip pulldown','2 × 6–8'],['Chest-supported row','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['DB pullover','2 × 10–12'],['Preacher curl','2 × 8–12'],['Lying face pull','2 × 15–20'],['Cable external rotation','2 × 15–20'],['Ab wheel rollout','2 × 8–12']]],
+['Chest B','Plus shoulders',[['DB flat press','2 × 6–8'],['Machine incline press','2 × 6–8'],['Flat machine fly','2 × 10–15'],['DB shoulder press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Dead hang','2 × 45–60 s']]],
+['Legs','Plus core',[['Goblet squat','2 × 10'],['Hip thrust','3 × 10'],['Romanian deadlift','2 × 12'],['RFE split squat, each side','2 × 12'],['Calf raise','3 × 15'],['Loaded carry','2 × 60 s'],['Cable crunch','3 × 15']]]]}};
+
+function burn(s,steps,on,min){
+  const kg=s.wt*.4536,lean=kg*(1-(s.bf+2)/100),m=k=>on[k]?min[k]:0;
+  const p={rest:370+21.6*lean,base:125,steps:steps*.0004*kg,
+    warm:on.lift?Math.max(0,s.run*kg*(.02682*s.mph-.064)):0,
+    lift:m('lift')/60*kg*3.4,yoga:m('yoga')/60*kg*3,climb:m('climb')/60*kg*2.8,walk:m('walk')*kg*.075};
+  const sum=Object.values(p).reduce((a,b)=>a+b,0);
+  p.food=sum/9;return{p,t:sum/.9,perK:.4*kg/.9};
+}
+const PL=[['rest','Resting burn','#e8382f',100],['base','Fidgeting, standing','#ffffff',52],['steps','Steps','#ffcb2e',88],['warm','Warm-up run, extra','#8fd0ff',60],['lift','Lifting','#12151c',80],['yoga','Hot yoga','#ff9a5c',72],['climb','Climbing','#c3a6ff',76],['walk','Incline, extra','#7fe0c2',66],['food','Digestion','#b7c4e2',46]];
+function draw(){
+  const b=burn(S,S.steps,S.on,S.min),ph=P.find(p=>p[0]===S.phase),eat=r10(b.t-(S.on.lift?ph[2]:ph[3])),fat=S.on.lift?75:60;
+  $('tdee').textContent=f(r10(b.t));$('eat').textContent=f(eat);
+  $('mac').textContent=`165 g protein, ${f(Math.max(0,(eat-660-fat*9)/4))} g carbs, ${fat} g fat`;
+  const L=PL.filter(x=>b.p[x[0]]>.5);
+  $('bar').innerHTML=L.map(x=>`<i style="width:${b.p[x[0]]/b.t*100}%;height:${x[3]}%;background:${x[2]}"></i>`).join('');
+  $('parts').innerHTML=L.map(x=>`<li><i style="background:${x[2]}"></i>${x[1]}<b>${f(b.p[x[0]])}</b></li>`).join('');
+  $('per').textContent=`Each 1,000 steps moves your TDEE by about ${f(b.perK)} kcal.`;
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-pressed',!!S.on[e.dataset.a]));
+  document.querySelectorAll('[data-p]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===S.phase));
+  const C=[5000,7500,10000,12500,15000],R=[['Rest',{}],['Lift',{lift:1}],['Hot yoga',{yoga:1}],['Climb',{climb:1}],['Lift + climb',{lift:1,climb:1}]],M={lift:50,yoga:60,climb:90,walk:25};
+  $('look').innerHTML='<thead><tr><th>Steps</th>'+C.map(c=>`<th class="${c===1e4?'ten':''}">${f(c)}</th>`).join('')+'</tr></thead><tbody>'+R.map(r=>`<tr><th>${r[0]}</th>`+C.map(c=>`<td class="${c===1e4?'ten':''}">${f(r10(burn(S,c,r[1],M).t))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('lookp').textContent=`Calories burned by day type and step count. Assumes a 50-minute lift plus warm-up, 60 minutes of hot yoga and 90 minutes of climbing. ${ph[2]||ph[3]?`In this phase, ${ph[2]===ph[3]?`eat ${ph[2]} under the number shown, every day.`:`eat ${ph[2]} under on lift days and ${ph[3]} under on other days.`}`:'In this phase, eat to the number shown.'}`;
+  phases();save();
+}
+function phases(){
+  const lean=S.wt*(1-S.bf/100),w15=lean/.85,w12=lean/.88,rate=p=>(3*p[2]+4*p[3])*.9/3500;
+  const r1=rate(P[0]),r2=rate(P[1]),all=Math.max(0,Math.ceil((S.wt-w12)/r1)),n1=Math.min(all,Math.max(0,Math.ceil((S.wt-w15)/r1))),n2=all-n1;
+  let at=0;const dt=w=>{const d=new Date(2027,0,4+w*7);return d},fm=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const span=n=>{const a=dt(at);at+=n;const z=dt(at);z.setDate(z.getDate()-1);return`${fm(a)} to ${fm(z)}, ${n} weeks`};
+  const bl=[];
+  if(n1)bl.push([n1,'','To 15%',span(n1),`${S.wt} to about ${f(w15)} lb, near ${r1.toFixed(1)} lb a week. At 15%, check your lifts. If they are holding, keep going.`]);
+  if(n2){const e=Math.ceil((Math.min(S.wt,w15)-w12)/r2)-n2;bl.push([n2,'r','To 12%',span(n2),`Down to about ${f(w12)} lb at the same 500 a day. If lifts slip, the eased cut adds about ${Math.max(1,e)} week${e>1?'s':''}.`])}
+  $('ph').style.gridTemplateColumns=bl.map(x=>`minmax(0,${x[0]}fr)`).join(' ');
+  $('ph').innerHTML=bl.map(x=>`<div class="${x[1]}"><span class="num">${x[2]}</span><p><b>${x[3]}</b></p><p>${x[4]}</p></div>`).join('')||'<div>You are at or below 12%. Hold here.</div>';
+}
+function lifts(){
+  $('tabs').innerHTML=Object.keys(D).map(k=>`<button id="t-${k}" data-s="${k}" aria-pressed="${k===S.split}">${D[k].n}</button>`).join('');
+  $('why').textContent=D[S.split].why;
+  $('days').innerHTML=D[S.split].d.map(d=>`<div><h3>${d[0]}</h3><p class="dim">${d[1]}</p><ul>${d[2].map(e=>`<li><span>${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul></div>`).join('');
+}
+const keep=()=>({wt:S.wt,bf:S.bf,run:S.run,mph:S.mph,phase:S.phase,split:S.split});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(keep()))}catch(e){}}
+function start(d){
+  try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  if(d&&d.steps!=null)Object.assign(S,d);
+  if(!P.some(p=>p[0]===S.phase))S.phase='cut';
+  $('act').innerHTML=A.map(a=>`<div><button class="chip" id="b-${a[0]}" data-a="${a[0]}">${a[1]}</button><input type="number" id="m-${a[0]}" data-m="${a[0]}" min="0" max="300" inputmode="numeric" aria-label="${a[1]} minutes" value="${+S.min[a[0]]}"></div>`).join('');
+  $('phase').innerHTML=P.map(p=>`<button class="chip" id="p-${p[0]}" data-p="${p[0]}">${p[1]}</button>`).join('');
+  for(const k of['wt','bf','run','mph','steps'])$(k).value=S[k];$('stepr').value=S.steps;
+  const lim={wt:[90,350],bf:[4,50],run:[0,60],mph:[3,12]};
+  document.addEventListener('input',e=>{const t=e.target,v=parseFloat(t.value);
+    if(t.id==='stepr'){S.steps=v;$('steps').value=v}
+    else if(t.id==='steps'){S.steps=Math.min(60000,Math.max(0,v||0));$('stepr').value=S.steps}
+    else if(t.dataset.m){S.min[t.dataset.m]=Math.min(300,Math.max(0,v||0));S.on[t.dataset.m]=true}
+    else if(lim[t.id]){if(!(v>=lim[t.id][0]&&v<=lim[t.id][1]))return;S[t.id]=v}else return;draw()});
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+    if(x.a){S.on[x.a]=!S.on[x.a];draw()}else if(x.p){S.phase=x.p;draw()}else if(x.s){S.split=x.s;lifts();save();$('t-'+x.s).focus()}});
+  lifts();draw();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
