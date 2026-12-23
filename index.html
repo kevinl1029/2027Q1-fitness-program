@@ -125,7 +125,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel)}
 <section class="lift band"><div class="in">
 <h2>Lifting</h2>
 <p><b>Every session starts the same:</b> walk 1 minute at 3.0 mph, run at least 7 minutes at 6.0 mph or faster, then band external rotations, 2 × 12–15.</p>
-<p>Two hard sets per movement, 1–2 reps in reserve. Add load only when both sets hit the top of the range with clean form.</p>
+<p>Two hard sets per movement unless listed otherwise, 1–2 reps in reserve. Add load only when every set hits the top of the range with clean form.</p>
 <div class="tabs" id="tabs"></div>
 <p id="why"></p>
 <div id="days"></div>
@@ -170,11 +170,11 @@ const KEY='plan2027';
 const A=[['lift','Lift',50],['yoga','Hot yoga',60],['climb','Climb',90],['walk','Incline walk',25]];
 const P=[['cut','Cut, 500 a day',500,500],['ease','Eased cut',300,500],['hold','Maintenance',0,0]];
 const S={steps:10000,on:{lift:true},min:{lift:50,yoga:60,climb:90,walk:25},phase:'cut',wt:166,bf:18.2,run:7,mph:6,split:'full'};
-const D={full:{n:'Full body, 3 days',why:'Recommended start. Chest opens every session, so you keep the 12 weekly chest sets from Q3 in three days, and a missed day during the move costs each muscle far less. D is the optional fourth day.',d:[
-['A','Hip thrust day',[['Machine chest press','2 × 6–8'],['Wide-grip pulldown','2 × 6–8'],['Hip thrust','3 × 10'],['DB incline press','2 × 6–8'],['Chest-supported row','2 × 6–8'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Ab wheel rollout','2 × 8–12']]],
-['B','Hinge day',[['DB flat press','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['Romanian deadlift','2 × 12'],['Machine incline press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Lying face pull','2 × 15–20'],['Preacher curl','2 × 8–12'],['Cable external rotation','2 × 15–20']]],
-['C','Single-leg day',[['Machine chest press','2 × 6–8'],['Chest-supported row','2 × 6–8'],['RFE split squat, each side','2 × 12'],['Goblet squat','2 × 10'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Calf raise','2 × 15'],['Loaded carry','2 × 60 s']]],
-['D','Optional, upper only',[['Machine incline press','2 × 6–8'],['Flat machine fly','2 × 10–15'],['DB shoulder press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Preacher curl','2 × 8–12']]]]},
+const D={full:{n:'Full body, 3 days',why:'Recommended start. Chest opens every session, and heavy pressing never shares a day with heavy rowing: A and C press heavy with lighter pulldowns, B rows heavy with lighter chest work. Of 12 weekly chest sets, 6 are incline, 4 are pec deck and 2 are machine chest press. Do the lifts in the order listed, so each muscle rests while another works. D is the optional fourth day.',d:[
+['A','Heavy chest, light back, hip thrust',[['DB incline press','2 × 6–8'],['Wide-grip pulldown, lighter','3 × 10–12'],['Hip thrust','3 × 10'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Ab wheel rollout','2 × 8–12']]],
+['B','Heavy back, light chest, single-leg',[['Pec deck','2 × 10–15'],['Chest-supported row','3 × 6–8'],['RFE split squat, each side','2 × 12'],['Machine incline press, lighter','2 × 10–12'],['Goblet squat','2 × 10'],['Machine lateral raise','2 × 12–15'],['Calf raise','2 × 15'],['Loaded carry','2 × 60 s']]],
+['C','Heavy chest, light back, hinge',[['Machine incline press','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['Romanian deadlift','2 × 12'],['Machine chest press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Lying face pull','2 × 15–20'],['Preacher curl','2 × 8–12'],['Cable external rotation','2 × 15–20']]],
+['D','Optional, upper only, heavy back',[['Pec deck','2 × 10–15'],['Chest-supported row','2 × 6–8'],['DB incline press, lighter','2 × 10–12'],['DB shoulder press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Preacher curl','2 × 8–12']]]]},
 q3:{n:'Q3 chest split, 4 days',why:'The split you know. It only works at four days: in a three-lift week skip Chest B, never Legs, and chest falls to 6 sets.',d:[
 ['Chest A','Plus side delts and triceps',[['Machine chest press','2 × 6–8'],['DB incline press','2 × 6–8'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Dead hang','2 × 45–60 s']]],
 ['Back','Plus biceps, rear delts, core',[['Wide-grip pulldown','2 × 6–8'],['Chest-supported row','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['DB pullover','2 × 10–12'],['Preacher curl','2 × 8–12'],['Lying face pull','2 × 15–20'],['Cable external rotation','2 × 15–20'],['Ab wheel rollout','2 × 8–12']]],
