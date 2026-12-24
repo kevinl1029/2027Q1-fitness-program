@@ -159,6 +159,7 @@ details{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}summary
 <li><b>Formula:</b> (resting burn + 125 + steps + sessions) ÷ 0.9. The 0.9 covers digestion, about 10% of intake. Resting burn is 370 + 21.6 × lean kg, with body fat taken as the scale reading plus 2 points.</li>
 <li><b>Steps dropped from 0.04 to about 0.03 kcal each.</b> The old figure counted some resting burn twice.</li>
 <li><b>Warm-up run</b> adds only its cost above ordinary steps, since your watch already counts those steps.</li>
+<li><b>Lifting dropped from 3.4 to 2.8 kcal per kg an hour (December 23).</b> Estimates for full-body A, B and C average about 173 kcal a session, and the old rate gave 214 for 50 minutes. Enter your actual lifting minutes.</li>
 <li><b>Hot yoga dropped from 350 to about 225 kcal an hour.</b> A Colorado State study measured about 460 kcal for men over 90 minutes, resting burn included.</li>
 <li><b>Climbing is the least certain number.</b> It assumes about a third of the session is spent on the wall.</li>
 <li><b>Deficits</b> are measured against TDEE. Eating less also trims digestion, so the weekly loss shown uses 90% of them.</li>
@@ -187,7 +188,7 @@ function burn(s,steps,on,min){
   const kg=s.wt*.4536,lean=kg*(1-(s.bf+2)/100),m=k=>on[k]?min[k]:0;
   const p={rest:370+21.6*lean,base:125,steps:steps*.0004*kg,
     warm:on.lift?Math.max(0,s.run*kg*(.02682*s.mph-.064)):0,
-    lift:m('lift')/60*kg*3.4,yoga:m('yoga')/60*kg*3,climb:m('climb')/60*kg*2.8,walk:m('walk')*kg*.075};
+    lift:m('lift')/60*kg*2.8,yoga:m('yoga')/60*kg*3,climb:m('climb')/60*kg*2.8,walk:m('walk')*kg*.075};
   const sum=Object.values(p).reduce((a,b)=>a+b,0);
   p.food=sum/9;return{p,t:sum/.9,perK:.4*kg/.9};
 }
