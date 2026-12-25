@@ -113,6 +113,13 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel)}
 <p class="dim">Starts Monday, January 4, at 500 under TDEE every day. 15% is a checkpoint, not a stop. Dates and weights follow your numbers above and assume lean mass holds.</p>
 <div class="ph" id="ph"></div>
 <p class="dim" style="margin-top:14px">Percentages are scale readings. Your DEXA-equivalent runs about 2 points higher, so 12% on the scale is roughly 14% on DEXA.</p>
+<h3 style="margin-top:28px">Islamorada wedding, April 16 or 17</h3>
+<ul style="margin:10px 0 0;padding-left:20px;max-width:75ch">
+<li><b>Sunday, February 28:</b> 7-day average near 160 lb. Above 162, tighten food logging and steps first.</li>
+<li><b>Sunday, April 11:</b> last deficit day and last day for hard leg work, wherever the scale is.</li>
+<li><b>Monday, April 12, to the wedding:</b> eat at maintenance, with the extra calories from carbs. Keep sodium and water normal.</li>
+<li><b>Tuesday, April 13, or Wednesday, April 14:</b> optional light upper session, then rest from lifting.</li>
+</ul>
 </div></section>
 
 <style>
@@ -152,7 +159,7 @@ details{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}summary
 <li><b>Lifts dropping two sessions in a row:</b> switch to the eased cut, 300 under on lift days.</li>
 <li><b>Losing more than 1.2 lb a week for 2 weeks:</b> add 150 kcal a day. Ignore week one, which is mostly water.</li>
 <li><b>Weight and waist flat for 3 weeks:</b> check steps and food logging first, then cut 150 kcal from non-lift days.</li>
-<li><b>Monday, February 1:</b> choose the split, set the yoga and climbing count, and check whether 10,000 steps is really happening.</li>
+<li><b>Monday, February 1:</b> routine check. Set the yoga and climbing count, check whether 10,000 steps is really happening, and see whether a fourth lifting day fits. The split stays full body through April 11.</li>
 </ul></div>
 </div>
 <details><summary>How the TDEE is calculated, and what changed from Q3</summary><ul>
@@ -173,7 +180,7 @@ const KEY='plan2027';
 const A=[['lift','Lift',50],['yoga','Hot yoga',60],['climb','Climb',90],['walk','Incline walk',25]];
 const P=[['cut','Cut, 500 a day',500,500],['ease','Eased cut',300,500],['hold','Maintenance',0,0]];
 const S={steps:10000,on:{lift:true},min:{lift:50,yoga:60,climb:90,walk:25},phase:'cut',wt:166,bf:18.2,run:7,mph:6,split:'full'};
-const D={full:{n:'Full body, 3 days',why:'Recommended start. Chest opens every session, and the machine chest press never shares a day with the chest-supported row. A and B each pair one incline press with one heavy back lift; C has the most pressing and the lightest back work. Of 12 weekly chest sets, 6 are incline, 4 are pec deck and 2 are machine chest press. Do the lifts in the order listed, so each muscle rests while another works. D is the optional fourth day.',d:[
+const D={full:{n:'Full body, 3 days',why:'Your split through April 11, with chest as the priority. Chest opens every session, and the machine chest press never shares a day with the chest-supported row. A and B each pair one incline press with one heavy back lift; C has the most pressing and the lightest back work. Of 12 weekly chest sets, 6 are incline, 4 are pec deck and 2 are machine chest press. Do the lifts in the order listed, so each muscle rests while another works. D is the optional fourth day.',d:[
 ['A','Incline, pulldown, hip thrust',[['DB incline press','2 × 6–8'],['Wide-grip pulldown','3 × 6–8'],['Hip thrust','3 × 10'],['Pec deck','2 × 10–15'],['Machine lateral raise','2 × 12–15'],['Tricep pushdown','2 × 8–12'],['Ab wheel rollout','2 × 8–12']]],
 ['B','Row, incline, single-leg',[['Pec deck','2 × 10–15'],['Chest-supported row','3 × 6–8'],['RFE split squat, each side','2 × 12'],['Machine incline press','2 × 6–8'],['Goblet squat','2 × 10'],['Machine lateral raise','2 × 12–15'],['Calf raise','2 × 15'],['Loaded carry','2 × 60 s']]],
 ['C','Most pressing, light back, hinge',[['Machine incline press','2 × 6–8'],['Half-kneeling 1-arm pulldown','2 × 8–10'],['Romanian deadlift','2 × 12'],['Machine chest press','2 × 6–8'],['Cable lateral raise','2 × 12–15'],['Lying face pull','2 × 15–20'],['Preacher curl','2 × 8–12'],['Cable external rotation','2 × 15–20']]],
